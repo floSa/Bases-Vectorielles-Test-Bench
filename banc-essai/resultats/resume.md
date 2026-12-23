@@ -115,7 +115,7 @@ Nombre de questions dont le bon passage arrive dans les 10 premiers. « Gagnées
 
 | Base | Durée d'un tour (s) | Disque au départ (Mo) | Disque après 5 tours | Après entretien | Lignes mortes après 5 tours | Rappel avant / après |
 |---|---|---|---|---|---|---|
-| ChromaDB 0.6.3 | 37,5 | 58 | 168 | 160 | 0 | 97,2 / 97,1 % |
+| ChromaDB 0.6.3 | 21,0 | 58 | 168 | 160 | 0 | 97,4 / 97,2 % |
 | ChromaDB 1.5.9 | 48,4 | 58 | 177 | 142 | 0 | 97,4 / 97,3 % |
 | Qdrant 1.21.0 | 4,8 | 55 | 91 | 91 | sans objet | 100,0 / 97,4 % |
 | pgvector 1.0.0 | 9,3 | 183 (table : 57) | 557 (table : 175) | 558 (table : 175) | sans objet | 94,6 / 94,4 % |

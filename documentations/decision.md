@@ -93,20 +93,19 @@ Aujourd'hui c'est supportable. À dix fois le volume, non.
 | Service en plus | non | non : il remplace ChromaDB | un de moins si l'on partage le PostgreSQL déjà là ; mais il est en version 15 Alpine, sans l'extension : il faut changer son image |
 | Code retiré | 0 | environ 300 lignes hors commentaires (150 dans l'agent, 145 dans l'ingestion) et 1 000 lignes de tests | rien, sauf à accepter une recherche par mots moins bonne |
 | Gain visible pour l'utilisateur | les défauts de 0.6.3 mesurés ici disparaissent | aucun au volume actuel | aucun |
-| Durée estimée du travail | une demi-journée | trois à cinq jours | trois à cinq jours |
 
-Les durées sont des estimations pour une personne ; elles n'ont pas été vérifiées.
+Les nombres de fichiers viennent d'une recherche dans les deux dépôts ; aucune migration n'a été faite pour les vérifier.
 
 Migrer rapporterait surtout du code en moins. C'est un vrai gain, mais ce code existe, il est testé, et il donne la même qualité. Le payer quarante fichiers n'a pas de sens tant que rien ne le demande.
 
-pgvector est écarté pour une raison précise : sa recherche par sens est la plus rapide de toutes, mais PostgreSQL n'a pas de BM25. L'index de mots resterait donc dans l'agent, et la migration ne supprimerait pas le défaut principal.
+pgvector est écarté pour une raison précise : sa recherche par sens est la plus rapide de toutes, mais PostgreSQL seul n'a pas de BM25 (des extensions en ajoutent un ; elles ne sont pas dans l'image testée et n'ont pas été évaluées). L'index de mots resterait donc dans l'agent, et la migration ne supprimerait pas le défaut principal.
 
 ## 5. Ce qui ferait changer la réponse
 
 Un seul de ces faits suffit pour passer à Qdrant :
 
 1. **Le corpus dépasse 30 000 passages** (cinq fois le volume actuel). L'index de mots de l'agent ralentit en proportion du volume : environ 0,2 s par recherche et 125 Mo à ce niveau, par interpolation entre les deux volumes mesurés.
-2. **Plusieurs personnes utilisent l'agent en même temps** : le BM25 en Python occupe un cœur par question.
+2. **Plusieurs personnes utilisent l'agent en même temps** : le BM25 en Python occupe un cœur par question (déduit du code, non mesuré).
 3. **Des droits par utilisateur ou par ouvrage** deviennent nécessaires : il faudrait les appliquer deux fois, dans la base et dans l'index de mots de l'agent. Un oubli d'un côté laisse fuir un texte.
 4. **ChromaDB reste sans version stable jusqu'en juin 2027**, ou une faille touche le serveur Rust.
 5. **La mise à jour en 1.5.9 échoue** sur les données réelles : à ce compte-là, autant réécrire pour Qdrant.
@@ -120,7 +119,7 @@ Et pour pgvector : si les passages devaient être joints à des tables métier, 
 1. Arrêter l'ingestion et ChromaDB, copier le dossier de données : c'est le retour en arrière.
 2. Changer l'image pour `chromadb/chroma:1.5.9`, et le point de montage : `/chroma/chroma` devient `/data`. **Oublier ce second point démarre une base vide, sans erreur.**
 3. Passer **en même temps** le client de l'ingestion à `chromadb==1.5.9`, comme l'agent : le client 0.6.3 échoue face au serveur 1.5.9 (vérifié). La sonde `/api/v1/heartbeat` devient `/api/v2/heartbeat`.
-4. Partir d'un dossier vide, puis soit réingérer, soit recopier passages et vecteurs depuis l'ancienne base (quelques minutes, sans recalcul). C'est le seul moyen vérifié de se débarrasser des lignes mortes : la montée sur place fonctionne, mais les garde.
+4. Partir d'un dossier vide, puis soit réingérer, soit recopier passages et vecteurs depuis l'ancienne base (sans recalcul ; écrire 9 807 passages a pris 15 s). C'est le seul moyen vérifié de se débarrasser des lignes mortes : la montée sur place fonctionne, mais les garde.
 5. Contrôler : nombre de passages, contrat entre les deux projets, treize questions de fumée, une réingestion d'un document, un redémarrage.
 
 ### Plus tard, si un seuil est franchi : passer à Qdrant

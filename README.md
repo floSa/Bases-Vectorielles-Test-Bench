@@ -16,7 +16,7 @@ Le doute sur ChromaDB était fondé pour la version en place, pas pour le produi
 
 Lecture : une fois le reclassement passé, les bases se valent à deux ou trois questions près, ce qui n'est pas un écart. Ce qui les sépare, c'est le comportement dans la durée : le disque, les recherches refusées ou effondrées à plusieurs clients (défauts de 0.6.3), et le code que l'application doit porter à côté.
 
-**Ce qui ferait choisir Qdrant** : plus de 30 000 passages, plusieurs utilisateurs à la fois, des droits par utilisateur, ou un ChromaDB qui reste sans version stable. pgvector est écarté pour un seul motif : PostgreSQL n'a pas de vrai BM25, l'index de mots resterait dans l'application.
+**Ce qui ferait choisir Qdrant** : plus de 30 000 passages, plusieurs utilisateurs à la fois, des droits par utilisateur, ou un ChromaDB qui reste sans version stable. pgvector est écarté pour un seul motif : PostgreSQL seul n'a pas de BM25, l'index de mots resterait dans l'application.
 
 ## Lire
 
