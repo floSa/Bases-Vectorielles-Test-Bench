@@ -84,7 +84,7 @@ def noter():
     import torch
     from sentence_transformers import CrossEncoder
 
-    torch.set_num_threads(6)
+    torch.set_num_threads(4)
     L, V, Q, Vq = charger("reel")
     par = {l["id"]: l for l in L}
     ids = np.array([l["id"] for l in L])

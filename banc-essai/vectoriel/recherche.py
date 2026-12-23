@@ -73,19 +73,27 @@ def main():
         for v, f in zip(Vq, filtres):
             masque = None if f is None else champ[next(iter(f))] == next(iter(f.values()))
             att.append((ids[exact(V, v, K, masque)].tolist(), 1.0 if masque is None else float(masque.mean())))
-        for v, f in zip(vecteurs, filtres):  # mise en route, non comptée
-            m.chercher(v, K, f)
+        erreurs, message = 0, ""
+        for v, f in zip(vecteurs, filtres):  # mise en route, non comptée ; une base peut refuser une recherche filtrée
+            try:
+                m.chercher(v, K, f)
+            except Exception as err:
+                erreurs, message = erreurs + 1, str(err)[:160]
         r50, r10, rendus, ms = [], [], [], []
         for tour in range(3):
             for v, f, (e, _) in zip(vecteurs, filtres, att):
                 t = time.perf_counter()
-                x = m.chercher(v, K, f)
+                try:
+                    x = m.chercher(v, K, f)
+                except Exception:
+                    x = []
                 ms.append((time.perf_counter() - t) * 1000)
                 if tour == 0:
                     r50.append(rappel(x, e)); r10.append(rappel(x[:10], e[:10])); rendus.append(len(x) / len(e))
         R["recherche"][nom] = {"part_gardee": round(float(np.mean([p for _, p in att])), 4),
                                "rappel_50": round(float(np.mean(r50)), 4), "rappel_10": round(float(np.mean(r10)), 4),
                                "pire_rappel_50": round(min(r50), 3), "rendus_sur_demandes": round(float(np.mean(rendus)), 4),
+                               "questions_en_erreur": erreurs, **({"erreur": message} if erreurs else {}),
                                **centiles(ms), "charge": charge()}
         print(nom, R["recherche"][nom], flush=True)
     if m.hybride_natif:

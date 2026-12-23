@@ -41,6 +41,8 @@ def releve(quoi, duree):
          "memoire_mo": round(m.memoire_mo()), "rappel_50": round(float(np.mean(r)), 4), **centiles(ms), "charge": charge()}
     if hasattr(m, "table_mo"):
         e["table_et_index_mo"] = round(m.table_mo())
+    if hasattr(m, "lignes_mortes"):
+        e["lignes_mortes"] = m.lignes_mortes()
     print(e, flush=True)
     return e
 

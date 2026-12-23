@@ -132,6 +132,17 @@ class Chroma(Moteur):
     def par_ids(self, ids):
         return self.c.get(ids=ids, include=["documents", "metadatas"])["ids"]
 
+    def lignes_mortes(self) -> int:
+        """Passages encore dans le fichier alors que leur collection n'existe plus (lu sur une copie)."""
+        import sqlite3
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as t:
+            for f in ("chroma.sqlite3", "chroma.sqlite3-wal"):
+                docker("cp", f"{self.conteneur}:{self.donnees}/{f}", t, check=False)
+            d = sqlite3.connect(f"{t}/chroma.sqlite3")
+            return d.execute("SELECT count(*) FROM embeddings WHERE segment_id NOT IN (SELECT id FROM segments)").fetchone()[0]
+
     # Aucune sauvegarde à chaud documentée : arrêt, copie du dossier, redémarrage.
     def sauvegarder(self, dossier: Path):
         docker("stop", self.conteneur)
@@ -273,8 +284,8 @@ class Qdrant(Moteur):
 
     def restaurer(self, dossier: Path):
         self.demarrer(neuf=True)
-        docker("cp", str(dossier / "banc.snapshot"), f"{self.conteneur}:/tmp/banc.snapshot")
-        self.q.recover_snapshot(self.C, "file:///tmp/banc.snapshot", wait=True)
+        docker("cp", str(dossier / "banc.snapshot"), f"{self.conteneur}:/qdrant/snapshots/banc.snapshot")
+        self.q.recover_snapshot(self.C, "file:///qdrant/snapshots/banc.snapshot", wait=True)
         self.finir()
 
 
