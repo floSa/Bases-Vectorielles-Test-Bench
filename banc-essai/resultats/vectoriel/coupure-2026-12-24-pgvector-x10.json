@@ -1,0 +1,83 @@
+{
+ "etape": "coupure",
+ "moteur": "pgvector",
+ "volume": "x10",
+ "fin": "2026-12-24T21:32:23",
+ "essais": [
+  {
+   "coupure_apres_s": 3,
+   "coupe_en_pleine_ecriture": true,
+   "confirmes": 3500,
+   "perdus": 0,
+   "ecrits_non_confirmes": 0,
+   "lot": 500,
+   "reprise_s": 2.1,
+   "apres_reprise": {
+    "rappel_50": 0.9508,
+    "recherches_en_erreur": 0,
+    "message": null
+   },
+   "apres_second_redemarrage": {
+    "rappel_50": 0.9508,
+    "recherches_en_erreur": 0,
+    "message": null
+   },
+   "ecriture_reprise": true,
+   "charge": [
+    10.4,
+    12.7,
+    17.9
+   ]
+  },
+  {
+   "coupure_apres_s": 6,
+   "coupe_en_pleine_ecriture": true,
+   "confirmes": 7000,
+   "perdus": 0,
+   "ecrits_non_confirmes": 0,
+   "lot": 500,
+   "reprise_s": 2.1,
+   "apres_reprise": {
+    "rappel_50": 0.9377,
+    "recherches_en_erreur": 0,
+    "message": null
+   },
+   "apres_second_redemarrage": {
+    "rappel_50": 0.9377,
+    "recherches_en_erreur": 0,
+    "message": null
+   },
+   "ecriture_reprise": true,
+   "charge": [
+    9.6,
+    12.2,
+    17.6
+   ]
+  },
+  {
+   "coupure_apres_s": 10,
+   "coupe_en_pleine_ecriture": true,
+   "confirmes": 9500,
+   "perdus": 0,
+   "ecrits_non_confirmes": 0,
+   "lot": 500,
+   "reprise_s": 2.3,
+   "apres_reprise": {
+    "rappel_50": 0.9461,
+    "recherches_en_erreur": 0,
+    "message": null
+   },
+   "apres_second_redemarrage": {
+    "rappel_50": 0.9461,
+    "recherches_en_erreur": 0,
+    "message": null
+   },
+   "ecriture_reprise": true,
+   "charge": [
+    8.4,
+    11.6,
+    17.2
+   ]
+  }
+ ]
+}

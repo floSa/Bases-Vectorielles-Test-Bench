@@ -217,10 +217,10 @@ class Qdrant(Moteur):
                           payload={"id": l["id"], "doc": l["doc"], "meta": l["meta"]}) for l in L])
 
     def finir(self):
-        """Attend la fin de l'indexation de fond."""
+        """Attend la fin de l'indexation de fond. « grey » : en pause jusqu'à la prochaine écriture (après un redémarrage)."""
         calme = 0
         while calme < 3:
-            calme = calme + 1 if str(self.q.get_collection(self.C).status.value) == "green" else 0
+            calme = calme + 1 if self.q.get_collection(self.C).status.value in ("green", "grey") else 0
             time.sleep(0.3)
 
     def compter(self):
