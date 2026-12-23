@@ -34,7 +34,7 @@ a.c.modify(metadata={"embedding_model": "modele-du-contrat"})
 releve("0.6.3, deux collections supprimées puis réécrites", a)
 docker("stop", a.conteneur)
 d = DONNEES / "montee"
-d.mkdir(exist_ok=True)
+d.mkdir(parents=True, exist_ok=True)
 docker("cp", f"{a.conteneur}:{a.donnees}/.", str(d))
 b.detruire()
 docker("compose", "-f", str(COMPOSE), "--profile", b.nom, "create", b.nom)

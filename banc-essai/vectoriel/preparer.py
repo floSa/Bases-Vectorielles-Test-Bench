@@ -26,7 +26,7 @@ a.add_argument("--questions", type=Path)
 a.add_argument("--fictif", action="store_true")
 a = a.parse_args()
 rng = np.random.default_rng(20261224)
-DONNEES.mkdir(exist_ok=True)
+DONNEES.mkdir(parents=True, exist_ok=True)
 
 if a.fictif:
     mots = np.array([f"{x}{y}{z}" for x in ("bra", "col", "dru", "fel", "gri", "mon", "pal", "tur") for y in "aeiou"

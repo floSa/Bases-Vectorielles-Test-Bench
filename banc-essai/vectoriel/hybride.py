@@ -46,7 +46,7 @@ def classer(nom):
     if nom == "pgvector":  # autre formule de rang de PostgreSQL, pour ne pas juger sur une seule
         m.RANG = "ts_rank(mots, q, 1)"
         C[f"{nom} | hybride fait par la base (ts_rank)"] = [m.hybride(v.tolist(), q["question"], K) for v, q in zip(Vq, Q)]
-    CLASSEMENTS.mkdir(exist_ok=True)
+    CLASSEMENTS.mkdir(parents=True, exist_ok=True)
     (CLASSEMENTS / f"{nom}.json").write_text(json.dumps(C))
     print(nom, len(C), "classements")
 
