@@ -1,0 +1,120 @@
+{
+ "etape": "recherche",
+ "moteur": "chroma159",
+ "volume": "x10",
+ "fin": "2026-12-24T22:03:29",
+ "passages": 98070,
+ "charge_debut": [
+  8.8,
+  7.0,
+  9.8
+ ],
+ "premier_demarrage_s": 2.0,
+ "ecriture_s": 237.7,
+ "ecriture_et_index_s": 237.7,
+ "memoire_apres_ecriture_mo": 288,
+ "disque_mo": 571,
+ "recherche": {
+  "sans": {
+   "part_gardee": 1.0,
+   "rappel_50": 0.968,
+   "rappel_10": 0.9893,
+   "pire_rappel_50": 0.74,
+   "rendus_sur_demandes": 1.0,
+   "questions_en_erreur": 0,
+   "mediane_ms": 19.2,
+   "p95_ms": 32.57,
+   "n": 450,
+   "charge": [
+    21.3,
+    15.9,
+    12.9
+   ]
+  },
+  "ouvrage": {
+   "part_gardee": 0.0216,
+   "rappel_50": 0.9891,
+   "rappel_10": 0.9967,
+   "pire_rappel_50": 0.92,
+   "rendus_sur_demandes": 1.0,
+   "questions_en_erreur": 0,
+   "mediane_ms": 46.51,
+   "p95_ms": 81.96,
+   "n": 450,
+   "charge": [
+    21.9,
+    17.0,
+    13.4
+   ]
+  },
+  "document": {
+   "part_gardee": 0.002,
+   "rappel_50": 0.9993,
+   "rappel_10": 0.9993,
+   "pire_rappel_50": 0.98,
+   "rendus_sur_demandes": 1.0,
+   "questions_en_erreur": 0,
+   "mediane_ms": 32.04,
+   "p95_ms": 71.89,
+   "n": 450,
+   "charge": [
+    14.6,
+    15.9,
+    13.2
+   ]
+  },
+  "langue_rare": {
+   "part_gardee": 0.0621,
+   "rappel_50": 0.9911,
+   "rappel_10": 0.998,
+   "pire_rappel_50": 0.92,
+   "rendus_sur_demandes": 1.0,
+   "questions_en_erreur": 0,
+   "mediane_ms": 60.65,
+   "p95_ms": 100.0,
+   "n": 450,
+   "charge": [
+    11.2,
+    14.5,
+    13.0
+   ]
+  }
+ },
+ "simultanes": {
+  "1": {
+   "mediane_ms": 16.24,
+   "p95_ms": 39.44,
+   "n": 450,
+   "requetes_par_s": 52,
+   "charge": [
+    12.5,
+    14.6,
+    13.1
+   ]
+  },
+  "8": {
+   "mediane_ms": 73.12,
+   "p95_ms": 155.22,
+   "n": 3600,
+   "requetes_par_s": 98,
+   "charge": [
+    20.4,
+    16.6,
+    13.8
+   ]
+  }
+ },
+ "memoire_apres_recherche_mo": 335,
+ "sauvegarde": {
+  "sauver_s": 6.8,
+  "restaurer_s": 5.4,
+  "taille_mo": 571,
+  "memes_identifiants": true,
+  "rappel_50_apres": 0.968
+ },
+ "charge_fin": [
+  17.2,
+  16.2,
+  13.8
+ ]
+}

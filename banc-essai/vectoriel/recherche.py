@@ -96,9 +96,9 @@ def main():
                                "questions_en_erreur": erreurs, **({"erreur": message} if erreurs else {}),
                                **centiles(ms), "charge": charge()}
         print(nom, R["recherche"][nom], flush=True)
-    if m.hybride_natif:
+    if m.hybride_natif and o.moteur != "pgvector-ef100":  # même requête de mots : déjà mesurée
         ms = []
-        for tour in range(4):
+        for tour in range(4 if o.volume == "reel" else 2):
             for v, q in zip(vecteurs, Q):
                 t = time.perf_counter()
                 m.hybride(v, q["question"], K)
@@ -108,7 +108,7 @@ def main():
     R["simultanes"] = {}
     for n in (1, 8):
         with mp.get_context("spawn").Pool(n) as p:
-            s = p.map(client, [(o.moteur, vecteurs, 3, time.time() + 6)] * n, chunksize=1)
+            s = p.map(client, [(o.moteur, vecteurs, 1 if o.garder else 3, time.time() + 6)] * n, chunksize=1)
         ms = [x for _, _, y in s for x in y]
         R["simultanes"][n] = {**centiles(ms), "requetes_par_s": round(len(ms) / (max(f for _, f, _ in s) - min(d for d, _, _ in s))), "charge": charge()}
         print(n, "clients", R["simultanes"][n], flush=True)
@@ -132,7 +132,7 @@ def main():
         print(R["sauvegarde"], flush=True)
         shutil.rmtree(d, ignore_errors=True)
     R["charge_fin"] = charge()
-    ecrire("recherche-bis" if o.garder else "recherche", o.moteur, o.volume, R)
+    ecrire("recherche-bis" if o.garder and o.moteur != "pgvector-ef100" else "recherche", o.moteur, o.volume, R)
 
 
 if __name__ == "__main__":

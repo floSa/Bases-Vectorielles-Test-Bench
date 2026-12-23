@@ -1,0 +1,98 @@
+# Décision : quelle base pour le RAG en deux projets
+
+Date des mesures : 24 décembre 2026. Tous les tableaux : [resume.md](../banc-essai/resultats/resume.md). La méthode : [choisir une base vectorielle](choisir-une-base-vectorielle.md).
+
+Le système étudié : un pipeline d'ingestion écrit l'index, un agent de conversation le lit. Ils sont dans deux dépôts.
+
+## Décision
+
+**Garder ChromaDB, mais quitter la version 0.6.3 pour la 1.5.9 dès que possible. Ne pas migrer maintenant.**
+
+Le doute était fondé sur la version, pas sur le produit. Qdrant est le successeur désigné ; les conditions qui déclenchent le changement sont écrites plus bas.
+
+## 1. Les besoins, lus dans le code
+
+| Besoin | Ce que fait le code | Poids |
+|---|---|---|
+| Volume | 6 124 passages vivants aujourd'hui ; 9 807 dans le banc ; 100 000 paraît un plafond plausible pour une bibliothèque personnelle | petit |
+| Recherche par sens | 50 candidats par question, puis reclassement par un second modèle | central |
+| Filtres pendant la recherche | **aucun aujourd'hui**. Les filtres servent à relire ou supprimer (par document, par élément) | secondaire, mais prévisible |
+| Écriture | par lots de 500, un document à la fois : suppression du document puis réécriture | courant |
+| Recherche par mots | **refaite dans l'agent** : il recharge tous les textes, construit un index BM25 en mémoire, le compare à la base à chaque question, et l'ingestion doit le prévenir après chaque série | le vrai coût caché |
+| Utilisateurs simultanés | un seul, quelques-uns au plus | faible |
+| Sauvegarde | aucune procédure écrite ; l'index se recalcule depuis les documents | faible |
+| Structure et images | dans d'autres services, sans rapport avec ce choix | nul |
+
+## 2. Les barrières
+
+| Base | Licence (lue à la source) | Dernière version stable | Remarque |
+|---|---|---|---|
+| ChromaDB | Apache-2.0 | 1.5.9, 5 mai 2026 | aucune version stable depuis sept mois, des versions de développement jusqu'en octobre |
+| Qdrant | Apache-2.0 | 1.21.0, 21 décembre 2026 | une version tous les mois environ |
+| pgvector | licence PostgreSQL | 1.0.0, 8 décembre 2026 | demande PostgreSQL 15 ou plus récent |
+
+Aucune n'est éliminée par sa licence. Deux points à connaître :
+
+- **Failles de ChromaDB sans correctif.** La base OSV en liste quatre pour le paquet Python 1.5.9, dont une critique ([CVE-2026-45829](https://nvd.nist.gov/vuln/detail/CVE-2026-45829), exécution de code sans authentification). Elle vise le serveur écrit en Python. L'image Docker 1.5.9 contient le serveur écrit en Rust et **pas de Python du tout** (vérifié dans l'image), et l'auteur du [signalement](https://github.com/chroma-core/chroma/issues/6717) écrit lui-même que seul le serveur Python est touché. L'image 0.6.3, elle, contient le serveur Python et trois des quatre failles la citent. Dans tous les cas, ne jamais publier le port hors du réseau interne.
+- **Recherche hybride de ChromaDB.** Elle est [réservée à l'offre en ligne](https://github.com/chroma-core/chroma/blob/1.5.9/docs/mintlify/cloud/search-api/overview.mdx) ; « prévue » pour la version installée chez soi, sans date. Une [proposition](https://github.com/chroma-core/chroma/pull/7949) en ce sens a été fermée sans être retenue.
+
+## 3. Ce que disent les mesures
+
+@@MESURES@@
+
+## 4. Pourquoi ne pas migrer maintenant
+
+| | Mettre ChromaDB à jour | Passer à Qdrant | Passer à pgvector |
+|---|---|---|---|
+| Fichiers touchés | environ 5, dans l'ingestion seulement ; l'agent utilise déjà le client 1.5.9 | environ 40 dans les deux dépôts, dont une quinzaine de fichiers de tests ; plus une quarantaine de pages de documentation | autant, plus le schéma SQL |
+| Données | @@DONNEES@@ | copie des vecteurs existants, sans recalcul | copie des vecteurs existants, sans recalcul |
+| Service en plus | non | non : il remplace ChromaDB | un de moins si l'on partage le PostgreSQL déjà là ; mais il est en version 15 Alpine, sans l'extension : il faut changer son image |
+| Code retiré | 0 | environ 300 lignes hors commentaires (150 dans l'agent, 145 dans l'ingestion) et 1 000 lignes de tests | rien, sauf à accepter une recherche par mots moins bonne |
+| Gain visible pour l'utilisateur | aucun défaut connu ne reste gênant | aucun au volume actuel | aucun |
+| Durée estimée du travail | une demi-journée | trois à cinq jours | trois à cinq jours |
+
+Les durées sont des estimations pour une personne ; elles n'ont pas été vérifiées.
+
+Migrer rapporterait surtout du code en moins. C'est un vrai gain, mais ce code existe, il est testé, et il donne la même qualité. Le payer quarante fichiers n'a pas de sens tant que rien ne le demande.
+
+pgvector est écarté pour une raison précise : sa recherche par sens est la plus rapide de toutes, mais PostgreSQL n'a pas de BM25. L'index de mots resterait donc dans l'agent, et la migration ne supprimerait pas le défaut principal.
+
+## 5. Ce qui ferait changer la réponse
+
+Un seul de ces faits suffit pour passer à Qdrant :
+
+1. **Le corpus dépasse 30 000 passages** (cinq fois le volume actuel). @@SEUIL@@
+2. **Plusieurs personnes utilisent l'agent en même temps** : le BM25 en Python occupe un cœur par question.
+3. **Des droits par utilisateur ou par ouvrage** deviennent nécessaires : il faudrait les appliquer deux fois, dans la base et dans l'index de mots de l'agent. Un oubli d'un côté laisse fuir un texte.
+4. **ChromaDB reste sans version stable jusqu'en juin 2027**, ou une faille touche le serveur Rust.
+5. **La mise à jour en 1.5.9 échoue** sur les données réelles : à ce compte-là, autant réécrire pour Qdrant.
+
+Et pour pgvector : si les passages devaient être joints à des tables métier, ou si PostgreSQL gagnait un vrai BM25 dans une extension acceptable.
+
+## 6. Plan
+
+### Maintenant : passer en 1.5.9
+
+1. Arrêter l'ingestion et ChromaDB, copier le dossier de données : c'est le retour en arrière.
+2. Changer l'image pour `chromadb/chroma:1.5.9`, et le point de montage : `/chroma/chroma` devient `/data`. **Oublier ce second point démarre une base vide, sans erreur.**
+3. Passer le client de l'ingestion à `chromadb==1.5.9`, comme l'agent. La sonde `/api/v1/heartbeat` devient `/api/v2/heartbeat`.
+4. De préférence repartir d'un dossier vide et réingérer : c'est le seul moyen sûr de se débarrasser des lignes mortes.
+5. Contrôler : nombre de passages, contrat entre les deux projets, treize questions de fumée, une réingestion d'un document, un redémarrage.
+
+### Plus tard, si un seuil est franchi : passer à Qdrant
+
+1. **Isoler** dans chaque projet les appels à la base derrière quelques fonctions (chercher, écrire, supprimer un document, relire par identifiant). Utile même sans migrer.
+2. **Copier** l'index avec ses vecteurs dans Qdrant, sans recalcul. Les identifiants de passages deviennent des UUID calculés, l'original va dans les données du point.
+3. **Lire en double** : l'agent interroge les deux bases sur les 150 questions ; continuer seulement si la qualité est au moins égale.
+4. **Basculer la lecture**, avec l'hybride fait par la base. Garder l'ancien chemin une semaine derrière un réglage.
+5. **Basculer l'écriture** de l'ingestion.
+6. **Retirer** l'index de mots de l'agent, l'appel de réindexation, leurs tests, puis ChromaDB.
+
+## 7. Limites de ces mesures
+
+- Un seul corpus réel, presque tout en anglais, 150 questions. Un écart de deux ou trois questions n'est pas significatif.
+- Machine partagée et chargée : les latences servent à comparer les ordres de grandeur, pas les millisecondes. La charge est notée avec chaque mesure.
+- Le volume de 98 070 passages est dérivé du corpus réel : bon pour la vitesse, sans valeur pour la qualité.
+- La coupure tue le processus, pas la machine. Une panne de courant n'est pas testée.
+- La question traduite, que l'agent ajoute à la recherche, n'est pas rejouée.
+- Non testés : écriture et lecture en même temps, plusieurs jours de service, quantification des vecteurs, réglages fins de chaque index.

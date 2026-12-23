@@ -3,6 +3,7 @@
   uv run python banc-essai/vectoriel/hybride.py classer <moteur>     # base déjà remplie du corpus réel
   uv run python banc-essai/vectoriel/hybride.py agent <moteur> <reel|x10>   # coût de la version « agent »
   uv run --group modeles python banc-essai/vectoriel/hybride.py noter       # qualité, avant et après reclassement
+  uv run --group modeles python banc-essai/vectoriel/hybride.py reclassement   # durée du reclassement seul
 """
 
 import json
@@ -66,7 +67,7 @@ def agent(nom, volume):
     total = time.perf_counter() - t
     del docs
     ms = []
-    for _ in range(4):
+    for _ in range(4 if volume == "reel" else 2):
         for v, q in zip(Vq, Q):
             t = time.perf_counter()
             d = m.chercher(v.tolist(), K)
@@ -132,4 +133,22 @@ def noter():
     ecrire("qualite", "tous", "reel", {"questions": len(Q), "classements": R})
 
 
-{"classer": classer, "agent": agent, "noter": noter}[sys.argv[1]](*sys.argv[2:])
+def reclassement():
+    """L'étape suivante de la chaîne, pour situer les latences : reclasser 50 passages, sur processeur."""
+    import torch
+    from sentence_transformers import CrossEncoder
+
+    torch.set_num_threads(4)
+    L = json.loads((DONNEES / "reel.json").read_text())
+    par = {l["id"]: l["doc"] for l in L}
+    Q = json.loads((DONNEES / "questions.json").read_text())
+    C = json.loads((CLASSEMENTS / "qdrant.json").read_text())["qdrant | hybride fait par la base"]
+    modele, ms = CrossEncoder(RECLASSEUR, device="cpu"), []
+    for q, c in list(zip(Q, C))[:31]:
+        t = time.perf_counter()
+        modele.predict([[q["question"], par[i]] for i in c], batch_size=32, show_progress_bar=False)
+        ms.append((time.perf_counter() - t) * 1000)
+    ecrire("reclassement", "processeur-4-fils", "reel", {**centiles(ms[1:]), "charge": charge()})
+
+
+{"classer": classer, "agent": agent, "noter": noter, "reclassement": reclassement}[sys.argv[1]](*sys.argv[2:])

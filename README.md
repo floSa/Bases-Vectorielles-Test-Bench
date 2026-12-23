@@ -1,0 +1,52 @@
+# Bases vectorielles — banc d'essai et décision
+
+**Pour un RAG personnel de moins de 30 000 passages : garder ChromaDB, mais le mettre à jour de 0.6.3 en 1.5.9. Migrer vers Qdrant ne se verrait pas aujourd'hui.**
+
+Le doute sur ChromaDB était fondé pour la version en place, pas pour le produit. Même corpus de vrais livres, mêmes 150 questions, mêmes plafonds de mémoire et de processeur pour toutes les bases :
+
+@@TABLEAU@@
+
+Lecture : une fois le reclassement passé, les bases se valent à deux ou trois questions près, ce qui n'est pas un écart. Ce qui les sépare, c'est la solidité (0.6.3 tombe en panne), le disque, et le code que l'application n'a plus à porter.
+
+**Ce qui ferait choisir Qdrant** : plus de 30 000 passages, plusieurs utilisateurs à la fois, des droits par utilisateur, ou un ChromaDB qui reste sans version stable. pgvector est écarté pour un seul motif : PostgreSQL n'a pas de vrai BM25, l'index de mots resterait dans l'application.
+
+## Lire
+
+| Besoin | Page |
+|---|---|
+| La décision complète, son coût, le plan | [documentations/decision.md](documentations/decision.md) |
+| Apprendre à choisir une base vectorielle (deux pages) | [documentations/choisir-une-base-vectorielle.md](documentations/choisir-une-base-vectorielle.md) |
+| Tous les chiffres | [banc-essai/resultats/resume.md](banc-essai/resultats/resume.md) |
+| Déroulé, réglages, incidents | [documentations/journal.md](documentations/journal.md) |
+
+## Rejouer
+
+```bash
+export BANC_DONNEES=$PWD/donnees/fictif
+uv run python banc-essai/vectoriel/preparer.py --fictif   # données inventées, aucun modèle à télécharger
+banc-essai/tout.sh
+```
+
+Avec ses propres textes et les autres étapes : [banc-essai/README.md](banc-essai/README.md). Les textes du corpus réel ne sont pas dans ce dépôt ; seuls les nombres y sont.
+
+## Arborescence
+
+```text
+service/        compose.yml : les quatre bases, versions figées par empreinte, ports 127.0.0.1
+banc-essai/     vectoriel/ (le code du banc), resultats/ (JSON datés et resume.md), tout.sh
+documentations/ la décision, la méthode, le journal
+donnees/        textes et vecteurs, jamais versionnés
+```
+
+Pas de manuel d'interface, à la différence des autres bancs de la série : on compare des bases, pas un écran.
+
+## Versions et licences
+
+| Brique | Version | Licence |
+|---|---|---|
+| ChromaDB | 0.6.3 et 1.5.9 | Apache-2.0 |
+| Qdrant | 1.21.0 | Apache-2.0 |
+| pgvector, PostgreSQL | 1.0.0, 17 | licence PostgreSQL |
+| rank-bm25 | 0.2.2 | Apache-2.0 |
+
+Ce dépôt : MIT.

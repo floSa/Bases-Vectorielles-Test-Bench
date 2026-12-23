@@ -1,0 +1,130 @@
+{
+ "etape": "recherche",
+ "moteur": "qdrant",
+ "volume": "x10",
+ "fin": "2026-12-24T22:06:56",
+ "passages": 98070,
+ "charge_debut": [
+  16.4,
+  16.1,
+  13.7
+ ],
+ "premier_demarrage_s": 3.2,
+ "ecriture_s": 25.0,
+ "ecriture_et_index_s": 106.3,
+ "memoire_apres_ecriture_mo": 268,
+ "disque_mo": 311,
+ "recherche": {
+  "sans": {
+   "part_gardee": 1.0,
+   "rappel_50": 0.9407,
+   "rappel_10": 0.9847,
+   "pire_rappel_50": 0.7,
+   "rendus_sur_demandes": 1.0,
+   "questions_en_erreur": 0,
+   "mediane_ms": 3.9,
+   "p95_ms": 7.66,
+   "n": 450,
+   "charge": [
+    10.6,
+    13.9,
+    13.2
+   ]
+  },
+  "ouvrage": {
+   "part_gardee": 0.0216,
+   "rappel_50": 1.0,
+   "rappel_10": 1.0,
+   "pire_rappel_50": 1.0,
+   "rendus_sur_demandes": 1.0,
+   "questions_en_erreur": 0,
+   "mediane_ms": 3.78,
+   "p95_ms": 5.5,
+   "n": 450,
+   "charge": [
+    10.1,
+    13.8,
+    13.2
+   ]
+  },
+  "document": {
+   "part_gardee": 0.002,
+   "rappel_50": 1.0,
+   "rappel_10": 1.0,
+   "pire_rappel_50": 1.0,
+   "rendus_sur_demandes": 1.0,
+   "questions_en_erreur": 0,
+   "mediane_ms": 2.99,
+   "p95_ms": 5.05,
+   "n": 450,
+   "charge": [
+    9.7,
+    13.6,
+    13.1
+   ]
+  },
+  "langue_rare": {
+   "part_gardee": 0.0621,
+   "rappel_50": 1.0,
+   "rappel_10": 1.0,
+   "pire_rappel_50": 1.0,
+   "rendus_sur_demandes": 1.0,
+   "questions_en_erreur": 0,
+   "mediane_ms": 4.63,
+   "p95_ms": 7.36,
+   "n": 450,
+   "charge": [
+    9.3,
+    13.3,
+    13.1
+   ]
+  }
+ },
+ "hybride_natif": {
+  "mediane_ms": 5.17,
+  "p95_ms": 8.66,
+  "n": 450,
+  "charge": [
+   8.8,
+   13.2,
+   13.0
+  ]
+ },
+ "simultanes": {
+  "1": {
+   "mediane_ms": 3.76,
+   "p95_ms": 6.1,
+   "n": 450,
+   "requetes_par_s": 249,
+   "charge": [
+    8.3,
+    12.9,
+    12.9
+   ]
+  },
+  "8": {
+   "mediane_ms": 9.71,
+   "p95_ms": 22.43,
+   "n": 3600,
+   "requetes_par_s": 707,
+   "charge": [
+    8.6,
+    12.8,
+    12.9
+   ]
+  }
+ },
+ "memoire_apres_recherche_mo": 113,
+ "sauvegarde": {
+  "sauver_s": 2.5,
+  "restaurer_s": 8.3,
+  "taille_mo": 311,
+  "memes_identifiants": true,
+  "rappel_50_apres": 0.9407
+ },
+ "charge_fin": [
+  9.5,
+  12.7,
+  12.8
+ ]
+}
