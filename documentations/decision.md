@@ -38,14 +38,55 @@ Aucune n'est éliminée par sa licence. Deux points à connaître :
 
 ## 3. Ce que disent les mesures
 
-@@MESURES@@
+### La qualité est la même partout, une fois la chaîne complète
+
+Questions, sur 150, dont le bon passage arrive dans les dix premiers :
+
+| Recherche | Avant reclassement | Après reclassement |
+|---|---|---|
+| Vecteurs seuls, calcul exact | 113 | 127 |
+| ChromaDB 0.6.3 et hybride refait dans l'agent (l'existant) | 124 | 135 |
+| ChromaDB 1.5.9 et hybride refait dans l'agent | 124 | 134 |
+| Qdrant, hybride fait par la base | 123 | **137** |
+| pgvector, hybride fait par la base (meilleure des deux formules) | 121 | 133 |
+| pgvector, hybride fait par la base (`ts_rank_cd`) | 111 | 124 |
+
+Deux enseignements. Ajouter les mots aux vecteurs rapporte huit questions : l'hybride mérite sa place. Et l'écart entre 134, 135 et 137 est du bruit : **aucune base ne fait gagner en qualité**.
+
+### La vitesse de la base ne se voit pas
+
+Au volume réel, une recherche prend de 3 à 13 ms en médiane selon la base. Le reclassement qui suit prend environ 2 000 ms sur processeur (moins sur carte graphique, non mesuré ici). Gagner 10 ms est invisible.
+
+### Ce qui se voit : le comportement dans la durée
+
+| | ChromaDB 0.6.3 | ChromaDB 1.5.9 | Qdrant 1.21.0 | pgvector 1.0.0 |
+|---|---|---|---|---|
+| Disque, 5 suppressions et réécritures complètes | 58 puis 332 Mo | 58 puis 132 Mo | 55 puis 54 Mo | table stable à 57 Mo |
+| Lignes mortes laissées | **49 035** | **0** | sans objet | sans objet |
+| Disque, 5 réécritures de chaque document | 111 Mo après deux tours (essai interrompu) | 58 puis 177 Mo, 142 après entretien | 55 puis 91 Mo | table : 57 puis 175 Mo |
+| Coupure brutale | @@COUP063@@ | aucune perte, aucun refus | @@COUPQ@@ | aucune perte, aucun refus |
+| Huit clients à la fois, 98 070 passages | **de 7 à 24 requêtes/s, moins qu'avec un seul client** | 98 requêtes/s | 707 requêtes/s | 1 621 requêtes/s |
+| Sauvegarde | base arrêtée | base arrêtée | à chaud | à chaud |
+
+ChromaDB 1.5.9 corrige le défaut des lignes mortes, mais son dossier continue de grossir, moins vite. À surveiller, pas à craindre : à ce volume, on parle de dizaines de mégaoctets.
+
+### Le vrai prix de l'existant : l'index de mots dans l'agent
+
+| Passages | Construire l'index | Mémoire en plus dans l'agent | Recherche hybride, dans l'agent | Recherche hybride, par Qdrant |
+|---|---|---|---|---|
+| 9 807 | 1 à 2 s | 46 Mo | 95 à 118 ms | 11 ms |
+| 98 070 | 7,5 s | 407 Mo | 587 ms | 5 ms |
+
+(Le 5 ms sous le 11 ms vient de la charge de la machine, plus forte au premier essai, et de l'index que Qdrant ne construit qu'à partir d'une certaine taille.)
+
+Aujourd'hui c'est supportable. À dix fois le volume, non.
 
 ## 4. Pourquoi ne pas migrer maintenant
 
 | | Mettre ChromaDB à jour | Passer à Qdrant | Passer à pgvector |
 |---|---|---|---|
 | Fichiers touchés | environ 5, dans l'ingestion seulement ; l'agent utilise déjà le client 1.5.9 | environ 40 dans les deux dépôts, dont une quinzaine de fichiers de tests ; plus une quarantaine de pages de documentation | autant, plus le schéma SQL |
-| Données | @@DONNEES@@ | copie des vecteurs existants, sans recalcul | copie des vecteurs existants, sans recalcul |
+| Données | les fichiers de 0.6.3 s'ouvrent tels quels en 1.5.9 (vérifié : mêmes passages, même rappel, métadonnées gardées). **Mais les lignes mortes restent**, même après `chroma vacuum` : 19 614 avant, 19 614 après. Pour s'en débarrasser, écrire dans un dossier neuf | copie des vecteurs existants, sans recalcul | copie des vecteurs existants, sans recalcul |
 | Service en plus | non | non : il remplace ChromaDB | un de moins si l'on partage le PostgreSQL déjà là ; mais il est en version 15 Alpine, sans l'extension : il faut changer son image |
 | Code retiré | 0 | environ 300 lignes hors commentaires (150 dans l'agent, 145 dans l'ingestion) et 1 000 lignes de tests | rien, sauf à accepter une recherche par mots moins bonne |
 | Gain visible pour l'utilisateur | aucun défaut connu ne reste gênant | aucun au volume actuel | aucun |
@@ -61,7 +102,7 @@ pgvector est écarté pour une raison précise : sa recherche par sens est la pl
 
 Un seul de ces faits suffit pour passer à Qdrant :
 
-1. **Le corpus dépasse 30 000 passages** (cinq fois le volume actuel). @@SEUIL@@
+1. **Le corpus dépasse 30 000 passages** (cinq fois le volume actuel). L'index de mots de l'agent ralentit en proportion du volume : environ 0,2 s par recherche et 125 Mo à ce niveau, par interpolation entre les deux volumes mesurés.
 2. **Plusieurs personnes utilisent l'agent en même temps** : le BM25 en Python occupe un cœur par question.
 3. **Des droits par utilisateur ou par ouvrage** deviennent nécessaires : il faudrait les appliquer deux fois, dans la base et dans l'index de mots de l'agent. Un oubli d'un côté laisse fuir un texte.
 4. **ChromaDB reste sans version stable jusqu'en juin 2027**, ou une faille touche le serveur Rust.
@@ -75,8 +116,8 @@ Et pour pgvector : si les passages devaient être joints à des tables métier, 
 
 1. Arrêter l'ingestion et ChromaDB, copier le dossier de données : c'est le retour en arrière.
 2. Changer l'image pour `chromadb/chroma:1.5.9`, et le point de montage : `/chroma/chroma` devient `/data`. **Oublier ce second point démarre une base vide, sans erreur.**
-3. Passer le client de l'ingestion à `chromadb==1.5.9`, comme l'agent. La sonde `/api/v1/heartbeat` devient `/api/v2/heartbeat`.
-4. De préférence repartir d'un dossier vide et réingérer : c'est le seul moyen sûr de se débarrasser des lignes mortes.
+3. Passer **en même temps** le client de l'ingestion à `chromadb==1.5.9`, comme l'agent : le client 0.6.3 échoue face au serveur 1.5.9 (vérifié). La sonde `/api/v1/heartbeat` devient `/api/v2/heartbeat`.
+4. Partir d'un dossier vide, puis soit réingérer, soit recopier passages et vecteurs depuis l'ancienne base (quelques minutes, sans recalcul). C'est le seul moyen vérifié de se débarrasser des lignes mortes : la montée sur place fonctionne, mais les garde.
 5. Contrôler : nombre de passages, contrat entre les deux projets, treize questions de fumée, une réingestion d'un document, un redémarrage.
 
 ### Plus tard, si un seuil est franchi : passer à Qdrant

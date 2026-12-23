@@ -1,0 +1,41 @@
+{
+ "etape": "coupure",
+ "moteur": "chroma063",
+ "volume": "x10",
+ "note": "première série, écrite depuis le journal du banc : le programme s'est arrêté sur l'erreur du troisième essai, avant d'écrire son fichier",
+ "essais": [
+  {
+   "coupure_apres_s": 3,
+   "confirmes": 2000,
+   "perdus": 0,
+   "ecrits_non_confirmes": 0,
+   "lot": 500,
+   "reprise_s": 2.8,
+   "rappel_50_apres": 0.9869,
+   "charge": [
+    13.8,
+    20.2,
+    22.6
+   ]
+  },
+  {
+   "coupure_apres_s": 6,
+   "confirmes": 3500,
+   "perdus": 0,
+   "ecrits_non_confirmes": 0,
+   "lot": 500,
+   "reprise_s": 2.9,
+   "rappel_50_apres": 0.894,
+   "charge": [
+    14.0,
+    19.7,
+    22.3
+   ]
+  },
+  {
+   "coupure_apres_s": 10,
+   "erreur_a_la_recherche": "500 Internal Server Error : KeyError(np.uint64(0))",
+   "suite": "non mesurée"
+  }
+ ]
+}

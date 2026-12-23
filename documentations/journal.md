@@ -16,8 +16,11 @@
 
 **Incidents, et ce qu'ils ont appris.**
 
-- ChromaDB 0.6.3 refuse certaines recherches filtrées (« Cannot return the results in a contigious 2D array »). Le banc compte désormais les refus au lieu de s'arrêter.
-- ChromaDB 0.6.3 a rendu une erreur interne à la recherche après une coupure brutale. L'essai vérifie maintenant si un second redémarrage répare.
+- ChromaDB 0.6.3 refuse certaines recherches filtrées (« Cannot return the results in a contigious 2D array »). Vu sur une construction de l'index sur trois au volume réel et à dix fois ce volume : l'index est bâti au hasard, le refus dépend du tirage. Le premier essai s'est arrêté dessus et n'a pas de fichier de résultat ; le banc compte désormais les refus au lieu de s'arrêter.
+- ChromaDB 0.6.3 a rendu une erreur interne à la recherche après une coupure brutale (@@SERIES@@). La première série a arrêté le programme ; son fichier a été écrit depuis le journal d'exécution, et le dit. L'essai vérifie maintenant si un second redémarrage répare.
+- Le client ChromaDB 0.6.3 ne sait pas parler au serveur 1.5.9 (`KeyError: '_type'` à l'ouverture d'une collection). Le client et le serveur de l'ingestion se changent donc ensemble. L'inverse, client 1.5.9 et serveur 0.6.3, fonctionne.
+- La commande officielle de nettoyage de 0.6.3 s'appelle depuis Python dans l'image : `python -m chromadb.cli.cli utils vacuum`.
+- L'essai « cinq réécritures de chaque document » de ChromaDB 0.6.3 a été interrompu après deux tours : 58, 83 puis 111 Mo, aucune ligne morte. Il n'a pas été repris, faute de temps.
 - Qdrant reste à l'état « grey » après un redémarrage : l'indexation de fond attend la prochaine écriture. Les recherches fonctionnent.
 - Qdrant n'accepte de restaurer que depuis son dossier de sauvegardes.
 - PostgreSQL : le disque total monte à cause de son journal d'écriture, plafonné à 1 Go par défaut. La taille de la table est donnée à part.

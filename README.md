@@ -4,7 +4,15 @@
 
 Le doute sur ChromaDB était fondé pour la version en place, pas pour le produit. Même corpus de vrais livres, mêmes 150 questions, mêmes plafonds de mémoire et de processeur pour toutes les bases :
 
-@@TABLEAU@@
+| | ChromaDB 0.6.3 (en place) | **ChromaDB 1.5.9** | Qdrant 1.21.0 | pgvector 1.0.0 |
+|---|---|---|---|---|
+| Bon passage dans les 10 premiers, chaîne complète (sur 150) | 135 | **134** | 137 | 133 à 134 |
+| Lignes mortes après 5 réindexations | 49 035 | **0** | sans objet | sans objet |
+| Disque après 5 réindexations (55 à 58 Mo au départ) | 332 Mo | **132 Mo** | 54 Mo | table à 57 Mo |
+| Coupure brutale pendant l'écriture | @@COUP063@@ | **aucune perte** | @@COUPQ@@ | aucune perte |
+| 8 clients à la fois, 98 070 passages | 7 à 24 requêtes/s | **98 requêtes/s** | 707 requêtes/s | 1 621 requêtes/s |
+| Recherche par sens et par mots faite par la base | non | **non** | oui, 5 à 11 ms | oui, mais moins bonne et lente |
+| Coût pour y passer | — | **environ 5 fichiers** | environ 40 fichiers | environ 40 fichiers |
 
 Lecture : une fois le reclassement passé, les bases se valent à deux ou trois questions près, ce qui n'est pas un écart. Ce qui les sépare, c'est la solidité (0.6.3 tombe en panne), le disque, et le code que l'application n'a plus à porter.
 

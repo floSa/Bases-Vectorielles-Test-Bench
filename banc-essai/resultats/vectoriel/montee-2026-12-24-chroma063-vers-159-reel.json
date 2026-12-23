@@ -1,0 +1,41 @@
+{
+ "etape": "montee",
+ "moteur": "chroma063-vers-159",
+ "volume": "reel",
+ "fin": "2026-12-24T22:36:09",
+ "releves": [
+  {
+   "etat": "0.6.3, deux collections supprimées puis réécrites",
+   "passages": 9807,
+   "lignes_mortes": 19614,
+   "disque_mo": 167,
+   "rappel_50": 0.9717,
+   "metadonnees_de_collection": {
+    "embedding_model": "modele-du-contrat"
+   }
+  },
+  {
+   "premier_demarrage_en_1.5.9_s": 1.0
+  },
+  {
+   "etat": "1.5.9 sur les fichiers de 0.6.3",
+   "passages": 9807,
+   "lignes_mortes": 19614,
+   "disque_mo": 167,
+   "rappel_50": 0.9713,
+   "metadonnees_de_collection": {
+    "embedding_model": "modele-du-contrat"
+   }
+  },
+  {
+   "etat": "1.5.9 après écriture, suppression et chroma vacuum",
+   "passages": 9807,
+   "lignes_mortes": 19614,
+   "disque_mo": 161,
+   "rappel_50": 0.9716,
+   "metadonnees_de_collection": {
+    "embedding_model": "modele-du-contrat"
+   }
+  }
+ ]
+}

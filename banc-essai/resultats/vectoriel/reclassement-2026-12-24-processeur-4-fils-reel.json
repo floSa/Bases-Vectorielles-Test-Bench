@@ -1,0 +1,14 @@
+{
+ "etape": "reclassement",
+ "moteur": "processeur-4-fils",
+ "volume": "reel",
+ "fin": "2026-12-24T22:30:51",
+ "mediane_ms": 2034.62,
+ "p95_ms": 5132.76,
+ "n": 30,
+ "charge": [
+  13.7,
+  10.7,
+  10.4
+ ]
+}
