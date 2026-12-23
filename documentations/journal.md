@@ -25,4 +25,4 @@
 - PostgreSQL : le disque total monte à cause de son journal d'écriture, plafonné à 1 Go par défaut. La taille de la table est donnée à part.
 - L'hybride refait dans l'agent n'a été mesuré à 98 070 passages qu'avec ChromaDB 0.6.3 : le temps est passé dans l'index de mots en Python, pas dans la base.
 
-**Décisions en attente.** Appliquer la mise à jour de ChromaDB dans le projet d'ingestion ; elle n'a pas été faite ici.
+**Suite, le 24 décembre 2026 au soir.** La mise à jour de ChromaDB est appliquée dans le projet d'ingestion, essayée sur un corpus fictif et sur une copie de la vraie base (6 124 passages recopiés à l'identique, 0 ligne morte après cinq réindexations). Reste la réingestion du corpus réel.
