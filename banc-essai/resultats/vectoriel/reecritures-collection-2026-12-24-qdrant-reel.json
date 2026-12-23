@@ -1,0 +1,122 @@
+{
+ "etape": "reecritures-collection",
+ "moteur": "qdrant",
+ "volume": "reel",
+ "fin": "2026-12-24T21:17:54",
+ "tours": 5,
+ "releves": [
+  {
+   "apres": "première écriture",
+   "duree_s": 3.5,
+   "passages": 9807,
+   "disque_mo": 55,
+   "memoire_mo": 116,
+   "rappel_50": 1.0,
+   "mediane_ms": 9.99,
+   "p95_ms": 19.31,
+   "n": 150,
+   "charge": [
+    29.2,
+    24.5,
+    24.1
+   ]
+  },
+  {
+   "apres": "tour 1",
+   "duree_s": 5.7,
+   "passages": 9807,
+   "disque_mo": 54,
+   "memoire_mo": 96,
+   "rappel_50": 1.0,
+   "mediane_ms": 13.53,
+   "p95_ms": 37.06,
+   "n": 150,
+   "charge": [
+    31.1,
+    25.1,
+    24.2
+   ]
+  },
+  {
+   "apres": "tour 2",
+   "duree_s": 6.5,
+   "passages": 9807,
+   "disque_mo": 54,
+   "memoire_mo": 112,
+   "rappel_50": 1.0,
+   "mediane_ms": 13.74,
+   "p95_ms": 29.95,
+   "n": 150,
+   "charge": [
+    31.9,
+    25.5,
+    24.4
+   ]
+  },
+  {
+   "apres": "tour 3",
+   "duree_s": 4.9,
+   "passages": 9807,
+   "disque_mo": 55,
+   "memoire_mo": 127,
+   "rappel_50": 0.9999,
+   "mediane_ms": 8.16,
+   "p95_ms": 20.11,
+   "n": 150,
+   "charge": [
+    31.1,
+    25.5,
+    24.4
+   ]
+  },
+  {
+   "apres": "tour 4",
+   "duree_s": 6.2,
+   "passages": 9807,
+   "disque_mo": 54,
+   "memoire_mo": 130,
+   "rappel_50": 1.0,
+   "mediane_ms": 7.99,
+   "p95_ms": 14.17,
+   "n": 150,
+   "charge": [
+    29.2,
+    25.3,
+    24.3
+   ]
+  },
+  {
+   "apres": "tour 5",
+   "duree_s": 5.7,
+   "passages": 9807,
+   "disque_mo": 54,
+   "memoire_mo": 132,
+   "rappel_50": 0.9999,
+   "mediane_ms": 8.29,
+   "p95_ms": 16.44,
+   "n": 150,
+   "charge": [
+    30.0,
+    25.5,
+    24.4
+   ]
+  },
+  {
+   "apres": "entretien",
+   "duree_s": 0.0,
+   "passages": 9807,
+   "disque_mo": 55,
+   "memoire_mo": 79,
+   "rappel_50": 0.9999,
+   "mediane_ms": 11.51,
+   "p95_ms": 23.88,
+   "n": 150,
+   "charge": [
+    29.3,
+    25.4,
+    24.4
+   ],
+   "commande": "aucun"
+  }
+ ]
+}

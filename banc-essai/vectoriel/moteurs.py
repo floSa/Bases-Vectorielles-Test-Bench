@@ -162,8 +162,8 @@ class Chroma063(Chroma):
     def entretien(self):
         # commande officielle, base arrêtée
         docker("stop", self.conteneur)
-        s = docker("run", "--rm", "--name", "banc-vec-entretien", "--entrypoint", "chroma", "-v", f"{self.conteneur}:{self.donnees}",
-                   "chromadb/chroma:0.6.3", "utils", "vacuum", "--path", self.donnees, "--force")
+        s = docker("run", "--rm", "--name", "banc-vec-entretien", "--entrypoint", "python", "-v", f"{self.conteneur}:{self.donnees}",
+                   "chromadb/chroma:0.6.3", "-m", "chromadb.cli.cli", "utils", "vacuum", "--path", self.donnees, "--force")
         self.demarrer()
         return "chroma utils vacuum : " + " ".join(s.split())[-120:]
 

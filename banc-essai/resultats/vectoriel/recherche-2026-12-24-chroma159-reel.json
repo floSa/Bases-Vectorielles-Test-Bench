@@ -1,0 +1,109 @@
+{
+ "etape": "recherche",
+ "moteur": "chroma159",
+ "volume": "reel",
+ "fin": "2026-12-24T20:54:06",
+ "passages": 9807,
+ "charge_debut": [
+  34.7,
+  31.0,
+  26.1
+ ],
+ "premier_demarrage_s": 3.8,
+ "ecriture_s": 15.4,
+ "ecriture_et_index_s": 15.4,
+ "memoire_apres_ecriture_mo": 103,
+ "disque_mo": 58,
+ "recherche": {
+  "sans": {
+   "part_gardee": 1.0,
+   "rappel_50": 0.9732,
+   "rappel_10": 0.9887,
+   "pire_rappel_50": 0.86,
+   "rendus_sur_demandes": 1.0,
+   "mediane_ms": 12.7,
+   "p95_ms": 24.85,
+   "n": 450,
+   "charge": [
+    32.8,
+    30.9,
+    26.2
+   ]
+  },
+  "ouvrage": {
+   "part_gardee": 0.2158,
+   "rappel_50": 0.9931,
+   "rappel_10": 0.9973,
+   "pire_rappel_50": 0.94,
+   "rendus_sur_demandes": 1.0,
+   "mediane_ms": 28.12,
+   "p95_ms": 53.13,
+   "n": 450,
+   "charge": [
+    34.1,
+    31.3,
+    26.4
+   ]
+  },
+  "document": {
+   "part_gardee": 0.0205,
+   "rappel_50": 0.9993,
+   "rappel_10": 1.0,
+   "pire_rappel_50": 0.96,
+   "rendus_sur_demandes": 1.0,
+   "mediane_ms": 22.4,
+   "p95_ms": 45.66,
+   "n": 450,
+   "charge": [
+    31.3,
+    30.8,
+    26.3
+   ]
+  },
+  "langue_rare": {
+   "part_gardee": 0.0621,
+   "rappel_50": 0.9977,
+   "rappel_10": 0.9993,
+   "pire_rappel_50": 0.96,
+   "rendus_sur_demandes": 1.0,
+   "mediane_ms": 19.84,
+   "p95_ms": 38.78,
+   "n": 450,
+   "charge": [
+    28.5,
+    30.2,
+    26.2
+   ]
+  }
+ },
+ "simultanes": {
+  "1": {
+   "mediane_ms": 12.07,
+   "p95_ms": 23.56,
+   "n": 450,
+   "requetes_par_s": 73,
+   "charge": [
+    28.1,
+    30.1,
+    26.2
+   ]
+  },
+  "8": {
+   "mediane_ms": 65.13,
+   "p95_ms": 111.04,
+   "n": 3600,
+   "requetes_par_s": 115,
+   "charge": [
+    28.3,
+    29.8,
+    26.3
+   ]
+  }
+ },
+ "memoire_apres_recherche_mo": 144,
+ "charge_fin": [
+  28.3,
+  29.8,
+  26.3
+ ]
+}

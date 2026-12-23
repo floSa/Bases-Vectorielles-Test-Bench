@@ -1,0 +1,129 @@
+{
+ "etape": "reecritures-collection",
+ "moteur": "pgvector",
+ "volume": "reel",
+ "fin": "2026-12-24T21:21:13",
+ "tours": 5,
+ "releves": [
+  {
+   "apres": "première écriture",
+   "duree_s": 13.1,
+   "passages": 9807,
+   "disque_mo": 183,
+   "memoire_mo": 116,
+   "rappel_50": 0.9445,
+   "mediane_ms": 2.85,
+   "p95_ms": 6.11,
+   "n": 150,
+   "charge": [
+    22.1,
+    23.9,
+    24.0
+   ],
+   "table_et_index_mo": 57
+  },
+  {
+   "apres": "tour 1",
+   "duree_s": 12.7,
+   "passages": 9807,
+   "disque_mo": 247,
+   "memoire_mo": 122,
+   "rappel_50": 0.9451,
+   "mediane_ms": 3.18,
+   "p95_ms": 4.81,
+   "n": 150,
+   "charge": [
+    22.9,
+    24.0,
+    24.0
+   ],
+   "table_et_index_mo": 57
+  },
+  {
+   "apres": "tour 2",
+   "duree_s": 13.2,
+   "passages": 9807,
+   "disque_mo": 327,
+   "memoire_mo": 122,
+   "rappel_50": 0.9457,
+   "mediane_ms": 3.75,
+   "p95_ms": 6.93,
+   "n": 150,
+   "charge": [
+    21.1,
+    23.5,
+    23.8
+   ],
+   "table_et_index_mo": 57
+  },
+  {
+   "apres": "tour 3",
+   "duree_s": 14.1,
+   "passages": 9807,
+   "disque_mo": 407,
+   "memoire_mo": 128,
+   "rappel_50": 0.9441,
+   "mediane_ms": 3.38,
+   "p95_ms": 8.56,
+   "n": 150,
+   "charge": [
+    20.9,
+    23.4,
+    23.8
+   ],
+   "table_et_index_mo": 57
+  },
+  {
+   "apres": "tour 4",
+   "duree_s": 13.3,
+   "passages": 9807,
+   "disque_mo": 471,
+   "memoire_mo": 125,
+   "rappel_50": 0.9455,
+   "mediane_ms": 3.19,
+   "p95_ms": 5.66,
+   "n": 150,
+   "charge": [
+    20.1,
+    23.1,
+    23.7
+   ],
+   "table_et_index_mo": 57
+  },
+  {
+   "apres": "tour 5",
+   "duree_s": 14.5,
+   "passages": 9807,
+   "disque_mo": 552,
+   "memoire_mo": 130,
+   "rappel_50": 0.9476,
+   "mediane_ms": 2.99,
+   "p95_ms": 5.66,
+   "n": 150,
+   "charge": [
+    19.6,
+    22.8,
+    23.6
+   ],
+   "table_et_index_mo": 57
+  },
+  {
+   "apres": "entretien",
+   "duree_s": 0.2,
+   "passages": 9807,
+   "disque_mo": 552,
+   "memoire_mo": 130,
+   "rappel_50": 0.9476,
+   "mediane_ms": 3.27,
+   "p95_ms": 5.82,
+   "n": 150,
+   "charge": [
+    19.6,
+    22.8,
+    23.6
+   ],
+   "table_et_index_mo": 57,
+   "commande": "VACUUM ANALYZE (l'automatique fait la même chose en fond)"
+  }
+ ]
+}

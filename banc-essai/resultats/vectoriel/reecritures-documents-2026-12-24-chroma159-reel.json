@@ -1,0 +1,129 @@
+{
+ "etape": "reecritures-documents",
+ "moteur": "chroma159",
+ "volume": "reel",
+ "fin": "2026-12-24T21:16:44",
+ "tours": 5,
+ "releves": [
+  {
+   "apres": "première écriture",
+   "duree_s": 16.6,
+   "passages": 9807,
+   "disque_mo": 58,
+   "memoire_mo": 108,
+   "rappel_50": 0.9739,
+   "mediane_ms": 14.29,
+   "p95_ms": 23.2,
+   "n": 150,
+   "charge": [
+    22.3,
+    23.1,
+    23.9
+   ],
+   "lignes_mortes": 0
+  },
+  {
+   "apres": "tour 1",
+   "duree_s": 40.1,
+   "passages": 9807,
+   "disque_mo": 87,
+   "memoire_mo": 132,
+   "rappel_50": 0.9735,
+   "mediane_ms": 16.26,
+   "p95_ms": 28.96,
+   "n": 150,
+   "charge": [
+    21.4,
+    22.8,
+    23.7
+   ],
+   "lignes_mortes": 0
+  },
+  {
+   "apres": "tour 2",
+   "duree_s": 37.4,
+   "passages": 9807,
+   "disque_mo": 113,
+   "memoire_mo": 163,
+   "rappel_50": 0.9717,
+   "mediane_ms": 16.38,
+   "p95_ms": 28.9,
+   "n": 150,
+   "charge": [
+    20.1,
+    22.5,
+    23.6
+   ],
+   "lignes_mortes": 0
+  },
+  {
+   "apres": "tour 3",
+   "duree_s": 44.3,
+   "passages": 9807,
+   "disque_mo": 128,
+   "memoire_mo": 184,
+   "rappel_50": 0.9719,
+   "mediane_ms": 16.55,
+   "p95_ms": 42.23,
+   "n": 150,
+   "charge": [
+    22.5,
+    22.7,
+    23.6
+   ],
+   "lignes_mortes": 0
+  },
+  {
+   "apres": "tour 4",
+   "duree_s": 51.9,
+   "passages": 9807,
+   "disque_mo": 154,
+   "memoire_mo": 211,
+   "rappel_50": 0.9725,
+   "mediane_ms": 16.61,
+   "p95_ms": 25.1,
+   "n": 150,
+   "charge": [
+    20.2,
+    22.0,
+    23.3
+   ],
+   "lignes_mortes": 0
+  },
+  {
+   "apres": "tour 5",
+   "duree_s": 68.4,
+   "passages": 9807,
+   "disque_mo": 177,
+   "memoire_mo": 235,
+   "rappel_50": 0.9727,
+   "mediane_ms": 30.12,
+   "p95_ms": 61.24,
+   "n": 150,
+   "charge": [
+    24.9,
+    23.0,
+    23.5
+   ],
+   "lignes_mortes": 0
+  },
+  {
+   "apres": "entretien",
+   "duree_s": 9.6,
+   "passages": 9807,
+   "disque_mo": 142,
+   "memoire_mo": 143,
+   "rappel_50": 0.9728,
+   "mediane_ms": 18.63,
+   "p95_ms": 39.38,
+   "n": 150,
+   "charge": [
+    30.6,
+    24.4,
+    24.0
+   ],
+   "lignes_mortes": 0,
+   "commande": "chroma vacuum (code 0) : Chroma Vacuum Purging the log... Vacuuming (this may take a while)... 🧼 Vacuum complete! Database size reduced by 35.3MiB (⬇️1%)"
+  }
+ ]
+}

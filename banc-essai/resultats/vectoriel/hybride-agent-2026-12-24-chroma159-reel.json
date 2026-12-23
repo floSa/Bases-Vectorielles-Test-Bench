@@ -1,0 +1,18 @@
+{
+ "etape": "hybride-agent",
+ "moteur": "chroma159",
+ "volume": "reel",
+ "fin": "2026-12-24T20:55:48",
+ "passages": 9807,
+ "lecture_des_textes_s": 1.6,
+ "construction_totale_s": 2.0,
+ "memoire_ajoutee_a_l_agent_mo": 46,
+ "mediane_ms": 118.23,
+ "p95_ms": 198.58,
+ "n": 450,
+ "charge": [
+  23.2,
+  28.2,
+  26.1
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "etape": "qualite",
+ "moteur": "tous",
+ "volume": "reel",
+ "fin": "2026-12-24T21:22:54",
+ "questions": 150,
+ "classements": {
+  "référence | vecteurs seuls (calcul exact)": {
+   "avant": {
+    "premier": 70,
+    "top3": 93,
+    "top10": 113,
+    "top50": 127,
+    "mrr": 0.561,
+    "top10_gagnees": 6,
+    "top10_perdues": 17
+   },
+   "apres_reclassement": {
+    "premier": 112,
+    "top3": 125,
+    "top10": 127,
+    "top50": 127,
+    "mrr": 0.786,
+    "top10_gagnees": 4,
+    "top10_perdues": 12
+   }
+  },
+  "référence | mots seuls (BM25 de l'agent)": {
+   "avant": {
+    "premier": 74,
+    "top3": 95,
+    "top10": 101,
+    "top50": 107,
+    "mrr": 0.566,
+    "top10_gagnees": 2,
+    "top10_perdues": 25
+   },
+   "apres_reclassement": {
+    "premier": 97,
+    "top3": 106,
+    "top10": 106,
+    "top50": 107,
+    "mrr": 0.677,
+    "top10_gagnees": 0,
+    "top10_perdues": 29
+   }
+  },
+  "référence | hybride de l'agent (calcul exact)": {
+   "avant": {
+    "premier": 82,
+    "top3": 105,
+    "top10": 124,
+    "top50": 136,
+    "mrr": 0.641,
+    "top10_gagnees": 0,
+    "top10_perdues": 0
+   },
+   "apres_reclassement": {
+    "premier": 121,
+    "top3": 134,
+    "top10": 135,
+    "top50": 136,
+    "mrr": 0.847,
+    "top10_gagnees": 0,
+    "top10_perdues": 0
+   }
+  },
+  "chroma063 | vecteurs seuls": {
+   "avant": {
+    "premier": 70,
+    "top3": 93,
+    "top10": 113,
+    "top50": 127,
+    "mrr": 0.561,
+    "top10_gagnees": 6,
+    "top10_perdues": 17
+   },
+   "apres_reclassement": {
+    "premier": 112,
+    "top3": 124,
+    "top10": 127,
+    "top50": 127,
+    "mrr": 0.786,
+    "top10_gagnees": 4,
+    "top10_perdues": 12
+   }
+  },
+  "chroma063 | hybride refait dans l'agent": {
+   "avant": {
+    "premier": 82,
+    "top3": 106,
+    "top10": 124,
+    "top50": 136,
+    "mrr": 0.643,
+    "top10_gagnees": 0,
+    "top10_perdues": 0
+   },
+   "apres_reclassement": {
+    "premier": 121,
+    "top3": 134,
+    "top10": 135,
+    "top50": 136,
+    "mrr": 0.847,
+    "top10_gagnees": 0,
+    "top10_perdues": 0
+   }
+  },
+  "chroma159 | vecteurs seuls": {
+   "avant": {
+    "premier": 70,
+    "top3": 93,
+    "top10": 113,
+    "top50": 126,
+    "mrr": 0.561,
+    "top10_gagnees": 6,
+    "top10_perdues": 17
+   },
+   "apres_reclassement": {
+    "premier": 111,
+    "top3": 123,
+    "top10": 126,
+    "top50": 126,
+    "mrr": 0.779,
+    "top10_gagnees": 4,
+    "top10_perdues": 13
+   }
+  },
+  "chroma159 | hybride refait dans l'agent": {
+   "avant": {
+    "premier": 82,
+    "top3": 106,
+    "top10": 124,
+    "top50": 135,
+    "mrr": 0.643,
+    "top10_gagnees": 0,
+    "top10_perdues": 0
+   },
+   "apres_reclassement": {
+    "premier": 120,
+    "top3": 133,
+    "top10": 134,
+    "top50": 135,
+    "mrr": 0.84,
+    "top10_gagnees": 0,
+    "top10_perdues": 1
+   }
+  },
+  "pgvector | vecteurs seuls": {
+   "avant": {
+    "premier": 70,
+    "top3": 91,
+    "top10": 111,
+    "top50": 124,
+    "mrr": 0.555,
+    "top10_gagnees": 6,
+    "top10_perdues": 19
+   },
+   "apres_reclassement": {
+    "premier": 109,
+    "top3": 121,
+    "top10": 124,
+    "top50": 124,
+    "mrr": 0.766,
+    "top10_gagnees": 4,
+    "top10_perdues": 15
+   }
+  },
+  "pgvector | hybride refait dans l'agent": {
+   "avant": {
+    "premier": 80,
+    "top3": 106,
+    "top10": 124,
+    "top50": 135,
+    "mrr": 0.633,
+    "top10_gagnees": 0,
+    "top10_perdues": 0
+   },
+   "apres_reclassement": {
+    "premier": 120,
+    "top3": 133,
+    "top10": 134,
+    "top50": 135,
+    "mrr": 0.84,
+    "top10_gagnees": 0,
+    "top10_perdues": 1
+   }
+  },
+  "pgvector | mots seuls, par la base": {
+   "avant": {
+    "premier": 19,
+    "top3": 37,
+    "top10": 50,
+    "top50": 69,
+    "mrr": 0.2,
+    "top10_gagnees": 2,
+    "top10_perdues": 76
+   },
+   "apres_reclassement": {
+    "premier": 68,
+    "top3": 69,
+    "top10": 69,
+    "top50": 69,
+    "mrr": 0.457,
+    "top10_gagnees": 0,
+    "top10_perdues": 66
+   }
+  },
+  "pgvector | hybride fait par la base": {
+   "avant": {
+    "premier": 57,
+    "top3": 91,
+    "top10": 111,
+    "top50": 124,
+    "mrr": 0.504,
+    "top10_gagnees": 4,
+    "top10_perdues": 17
+   },
+   "apres_reclassement": {
+    "premier": 112,
+    "top3": 122,
+    "top10": 124,
+    "top50": 124,
+    "mrr": 0.778,
+    "top10_gagnees": 1,
+    "top10_perdues": 12
+   }
+  },
+  "pgvector | hybride fait par la base (ts_rank)": {
+   "avant": {
+    "premier": 76,
+    "top3": 106,
+    "top10": 121,
+    "top50": 134,
+    "mrr": 0.618,
+    "top10_gagnees": 4,
+    "top10_perdues": 7
+   },
+   "apres_reclassement": {
+    "premier": 120,
+    "top3": 132,
+    "top10": 133,
+    "top50": 134,
+    "mrr": 0.837,
+    "top10_gagnees": 1,
+    "top10_perdues": 3
+   }
+  },
+  "qdrant | vecteurs seuls": {
+   "avant": {
+    "premier": 70,
+    "top3": 93,
+    "top10": 113,
+    "top50": 127,
+    "mrr": 0.561,
+    "top10_gagnees": 6,
+    "top10_perdues": 17
+   },
+   "apres_reclassement": {
+    "premier": 112,
+    "top3": 125,
+    "top10": 127,
+    "top50": 127,
+    "mrr": 0.785,
+    "top10_gagnees": 4,
+    "top10_perdues": 12
+   }
+  },
+  "qdrant | hybride refait dans l'agent": {
+   "avant": {
+    "premier": 82,
+    "top3": 105,
+    "top10": 124,
+    "top50": 136,
+    "mrr": 0.641,
+    "top10_gagnees": 0,
+    "top10_perdues": 0
+   },
+   "apres_reclassement": {
+    "premier": 121,
+    "top3": 134,
+    "top10": 135,
+    "top50": 136,
+    "mrr": 0.847,
+    "top10_gagnees": 0,
+    "top10_perdues": 0
+   }
+  },
+  "qdrant | mots seuls, par la base": {
+   "avant": {
+    "premier": 78,
+    "top3": 97,
+    "top10": 102,
+    "top50": 109,
+    "mrr": 0.585,
+    "top10_gagnees": 4,
+    "top10_perdues": 26
+   },
+   "apres_reclassement": {
+    "premier": 97,
+    "top3": 108,
+    "top10": 109,
+    "top50": 109,
+    "mrr": 0.682,
+    "top10_gagnees": 2,
+    "top10_perdues": 28
+   }
+  },
+  "qdrant | hybride fait par la base": {
+   "avant": {
+    "premier": 81,
+    "top3": 106,
+    "top10": 123,
+    "top50": 137,
+    "mrr": 0.638,
+    "top10_gagnees": 2,
+    "top10_perdues": 3
+   },
+   "apres_reclassement": {
+    "premier": 121,
+    "top3": 135,
+    "top10": 137,
+    "top50": 137,
+    "mrr": 0.848,
+    "top10_gagnees": 2,
+    "top10_perdues": 0
+   }
+  }
+ }
+}

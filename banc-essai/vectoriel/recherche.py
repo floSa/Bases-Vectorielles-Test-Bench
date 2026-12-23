@@ -132,7 +132,7 @@ def main():
         print(R["sauvegarde"], flush=True)
         shutil.rmtree(d, ignore_errors=True)
     R["charge_fin"] = charge()
-    ecrire("recherche", o.moteur, o.volume, R)
+    ecrire("recherche-bis" if o.garder else "recherche", o.moteur, o.volume, R)
 
 
 if __name__ == "__main__":

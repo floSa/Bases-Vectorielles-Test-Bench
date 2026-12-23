@@ -1,0 +1,18 @@
+{
+ "etape": "hybride-agent",
+ "moteur": "qdrant",
+ "volume": "reel",
+ "fin": "2026-12-24T20:58:34",
+ "passages": 9807,
+ "lecture_des_textes_s": 0.3,
+ "construction_totale_s": 0.7,
+ "memoire_ajoutee_a_l_agent_mo": 32,
+ "mediane_ms": 77.92,
+ "p95_ms": 132.03,
+ "n": 450,
+ "charge": [
+  18.4,
+  25.0,
+  25.3
+ ]
+}

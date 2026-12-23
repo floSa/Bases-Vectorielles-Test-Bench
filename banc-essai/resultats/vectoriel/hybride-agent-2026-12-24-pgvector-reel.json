@@ -1,0 +1,18 @@
+{
+ "etape": "hybride-agent",
+ "moteur": "pgvector",
+ "volume": "reel",
+ "fin": "2026-12-24T21:02:35",
+ "passages": 9807,
+ "lecture_des_textes_s": 0.0,
+ "construction_totale_s": 0.4,
+ "memoire_ajoutee_a_l_agent_mo": 41,
+ "mediane_ms": 79.27,
+ "p95_ms": 135.26,
+ "n": 450,
+ "charge": [
+  16.7,
+  20.4,
+  23.4
+ ]
+}
