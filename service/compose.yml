@@ -1,0 +1,58 @@
+# Les quatre bases du banc. Une seule tourne à la fois (un profil par base) : mesures non faussées.
+# Même plafond pour toutes : 3 Go de mémoire, 4 cœurs. Ports ouverts sur 127.0.0.1 seulement.
+name: banc-vec
+
+x-commun: &commun
+  mem_limit: 3g
+  memswap_limit: 3g
+  cpus: 4
+  restart: "no"
+
+services:
+  chroma063:
+    <<: *commun
+    profiles: [chroma063]
+    container_name: banc-vec-chroma063
+    image: chromadb/chroma:0.6.3@sha256:e0e78dc7609a599b63c99753442c7d01b1d3d369ce0e3bf3e0540536fec4fa7a
+    environment: { ANONYMIZED_TELEMETRY: "FALSE" }
+    ports: ["127.0.0.1:18101:8000"]
+    volumes: ["chroma063:/chroma/chroma"]
+
+  chroma159:
+    <<: *commun
+    profiles: [chroma159]
+    container_name: banc-vec-chroma159
+    image: chromadb/chroma:1.5.9@sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6
+    environment: { ANONYMIZED_TELEMETRY: "FALSE" }
+    ports: ["127.0.0.1:18102:8000"]
+    volumes: ["chroma159:/data"]
+
+  qdrant:
+    <<: *commun
+    profiles: [qdrant]
+    container_name: banc-vec-qdrant
+    image: qdrant/qdrant:v1.21.0@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23
+    environment: { QDRANT__TELEMETRY_DISABLED: "true" }
+    ports: ["127.0.0.1:18103:6333"]
+    volumes: ["qdrant:/qdrant/storage"]
+
+  pgvector:
+    <<: *commun
+    profiles: [pgvector]
+    container_name: banc-vec-pgvector
+    image: pgvector/pgvector:1.0.0-pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    # Sans mot de passe : base jetable, joignable depuis cette machine seulement. Ne pas reprendre en service.
+    environment: { POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: banc }
+    command: [postgres, -c, shared_buffers=768MB, -c, maintenance_work_mem=512MB]
+    shm_size: 1g
+    ports: ["127.0.0.1:18104:5432"]
+    volumes: ["pgvector:/var/lib/postgresql/data"]
+
+volumes:
+  chroma063: { name: banc-vec-chroma063 }
+  chroma159: { name: banc-vec-chroma159 }
+  qdrant: { name: banc-vec-qdrant }
+  pgvector: { name: banc-vec-pgvector }
+
+networks:
+  default: { name: banc-vec-net }
