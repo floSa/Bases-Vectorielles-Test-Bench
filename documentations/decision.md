@@ -8,7 +8,7 @@ Le système étudié : un pipeline d'ingestion écrit l'index, un agent de conve
 
 **Garder ChromaDB, mais quitter la version 0.6.3 pour la 1.5.9 dès que possible. Ne pas migrer maintenant.**
 
-Le doute était fondé sur la version, pas sur le produit. Qdrant est le successeur désigné ; les conditions qui déclenchent le changement sont écrites plus bas.
+Le doute était fondé pour la version en place, pas pour le produit. Qdrant est le successeur désigné ; les conditions qui déclenchent le changement sont écrites plus bas.
 
 ## 1. Les besoins, lus dans le code
 
@@ -55,7 +55,7 @@ Deux enseignements. Ajouter les mots aux vecteurs rapporte huit questions : l'hy
 
 ### La vitesse de la base ne se voit pas
 
-Au volume réel, une recherche prend de 3 à 13 ms en médiane selon la base. Le reclassement qui suit prend environ 2 000 ms sur processeur (moins sur carte graphique, non mesuré ici). Gagner 10 ms est invisible.
+Au volume réel, une recherche prend de 3 à 14 ms en médiane selon la base. Le reclassement qui suit prend environ 2 000 ms sur processeur (moins sur carte graphique, non mesuré ici). Gagner 10 ms est invisible.
 
 ### Ce qui se voit : le comportement dans la durée
 
@@ -63,10 +63,13 @@ Au volume réel, une recherche prend de 3 à 13 ms en médiane selon la base. Le
 |---|---|---|---|---|
 | Disque, 5 suppressions et réécritures complètes | 58 puis 332 Mo | 58 puis 132 Mo | 55 puis 54 Mo | table stable à 57 Mo |
 | Lignes mortes laissées | **49 035** | **0** | sans objet | sans objet |
-| Disque, 5 réécritures de chaque document | 111 Mo après deux tours (essai interrompu) | 58 puis 177 Mo, 142 après entretien | 55 puis 91 Mo | table : 57 puis 175 Mo |
-| Coupure brutale | @@COUP063@@ | aucune perte, aucun refus | @@COUPQ@@ | aucune perte, aucun refus |
+| Disque, 5 réécritures de chaque document | 58 puis 168 Mo, 160 après entretien | 58 puis 177 Mo, 142 après entretien | 55 puis 91 Mo | table : 57 puis 175 Mo |
+| Coupure brutale | aucune perte, mais **recherche en erreur dans 1 essai sur 9** | aucune perte, aucun refus | aucune perte, aucun refus | aucune perte, aucun refus |
 | Huit clients à la fois, 98 070 passages | **de 7 à 24 requêtes/s, moins qu'avec un seul client** | 98 requêtes/s | 707 requêtes/s | 1 621 requêtes/s |
+| Recherche filtrée refusée par erreur interne | vue sur 1 index construit sur 3 | jamais | jamais | jamais |
 | Sauvegarde | base arrêtée | base arrêtée | à chaud | à chaud |
+
+Un essai sur neuf contre zéro sur trois ne prouve pas que 0.6.3 résiste moins bien à une coupure ; cela prouve seulement que la panne existe. Elle n'a pas été reproduite, et on ignore si un redémarrage la répare.
 
 ChromaDB 1.5.9 corrige le défaut des lignes mortes, mais son dossier continue de grossir, moins vite. À surveiller, pas à craindre : à ce volume, on parle de dizaines de mégaoctets.
 
@@ -89,7 +92,7 @@ Aujourd'hui c'est supportable. À dix fois le volume, non.
 | Données | les fichiers de 0.6.3 s'ouvrent tels quels en 1.5.9 (vérifié : mêmes passages, même rappel, métadonnées gardées). **Mais les lignes mortes restent**, même après `chroma vacuum` : 19 614 avant, 19 614 après. Pour s'en débarrasser, écrire dans un dossier neuf | copie des vecteurs existants, sans recalcul | copie des vecteurs existants, sans recalcul |
 | Service en plus | non | non : il remplace ChromaDB | un de moins si l'on partage le PostgreSQL déjà là ; mais il est en version 15 Alpine, sans l'extension : il faut changer son image |
 | Code retiré | 0 | environ 300 lignes hors commentaires (150 dans l'agent, 145 dans l'ingestion) et 1 000 lignes de tests | rien, sauf à accepter une recherche par mots moins bonne |
-| Gain visible pour l'utilisateur | aucun défaut connu ne reste gênant | aucun au volume actuel | aucun |
+| Gain visible pour l'utilisateur | les défauts de 0.6.3 mesurés ici disparaissent | aucun au volume actuel | aucun |
 | Durée estimée du travail | une demi-journée | trois à cinq jours | trois à cinq jours |
 
 Les durées sont des estimations pour une personne ; elles n'ont pas été vérifiées.

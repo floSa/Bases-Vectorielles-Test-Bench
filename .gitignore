@@ -12,8 +12,3 @@ __pycache__/
 *.safetensors
 *.zip
 *:Zone.Identifier
-# Consignes de travail de l'agent, propres à la machine
-kit/
-CLAUDE.md
-AGENTS.md
-.claude/

@@ -23,12 +23,11 @@ essais = []
 
 def interroger(m, presents):
     """Rappel moyen des recherches qui aboutissent, et nombre de recherches refusées par la base."""
-    masque = np.zeros(len(L), bool)
-    masque[[rang[i] for i in presents]] = True
+    la = np.sort([rang[i] for i in presents])  # calcul exact sur les seuls passages présents
     r, refus, message = [], 0, None
     for q in Vq:
         try:
-            r.append(rappel(m.chercher(q.tolist(), K), ids[exact(V, q, K, masque)]))
+            r.append(rappel(m.chercher(q.tolist(), K), ids[la][exact(V[la], q, K)]))
         except Exception as e:
             refus, message = refus + 1, str(e)[:120]
     return {"rappel_50": round(float(np.mean(r)), 4) if r else None, "recherches_en_erreur": refus, "message": message}
